@@ -1,33 +1,83 @@
 package mx.edu.itesca.Practica4
 
+import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
+import android.widget.ImageView
+import android.widget.ListView
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import java.util.ArrayList
 
 class ProductosActivity : AppCompatActivity() {
-
-    var menu: ArrayList<Product> = ArrayList()
-
+    var menu: ArrayList<Product> = ArrayList<Product>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_productos)
 
-        agregarProductos()
+        var menuOption: String? = intent.getStringExtra("menuType")
+        agregarProductos(menuOption)
+
+        var listview: ListView = findViewById(R.id.litview) as ListView
+
+        var adaptador: AdaptadorProductos = AdaptadorProductos(this, menu)
+        listview.adapter = adaptador
+    }
+    fun agregarProductos(option:String?) {
+        when(option){
+            "Antojitos"->{
+                menu.add(Product(name = "Quesadillas", R.drawable.quesadillas, description = "Rellenas con su carne favorita, servidas con ensalada. Filled with your choice of meat, served with salad.", price = 5.69))
+                menu.add(Product(name = "Burritos", R.drawable.burritos, description = "Tortilla gruesa con frijoles, tu carne favorita, lechuga, queso fresco y crema. Big thick tortilla with beans, your choice of meat, lettuce, fresh cheese and cream.", price = 7.99))
+                menu.add(Product(name = "Gringas", R.drawable.gringas, description = "Tortilla de harina con queso, carne al pastor y piña. Flour tortilla with cheese marinated pork and pineapple.", price = 7.99))
+                menu.add(Product(name = "Sincronizadas", R.drawable.sincronizadas, description = "Tortilla de harina rellena con queso y jamón. Se sirve con lechuga, crema y guacamole. Sandwich of two flour tortillas with ham and cheese.", price = 6.99))
+                menu.add(Product(name = "Sopes", R.drawable.sopes, description = "Tortilla gruesa cubierta de frijoles, tu carne favorita, lechuga, queso fresco y crema. Fried thick tortilla with beans, your choice of meat.", price = 6.99))
+                menu.add(Product(name = "Tostadas", R.drawable.tostadas, description = "Tortilla frita con frijoles, tu carne favorita, lechuga, queso fresco, crema y jitomate. Fried tortilla with beans, your choice of meat.", price = 6.99))
+            }
+
+
+        }
     }
 
-    private fun agregarProductos() {
-        menu.add(Product("Quesadillas", R.drawable.quesadillas, "Rellenas con su carne favorita, servidas con ensalada. Filled with your choice of meat, served with salad.", 5.69))
+    private class AdaptadorProductos : BaseAdapter {
+        var productos = ArrayList<Product>()
+        var contexto: Context? = null
+        constructor(contexto: Context, productos: ArrayList<Product>) {
+            this.productos = productos
+            this.contexto = contexto
+        }
 
-        menu.add(Product("Huaraches", R.drawable.huaraches, "Tortilla gruesa con frijoles, tu carne favorita, lechuga, queso fresco y crema.", 6.99))
+        override fun getCount(): Int {
+            return productos.size
+        }
 
-        menu.add(Product("Gringas", R.drawable.gringas, "Tortilla de harina con queso, carne al pastor y piña.", 7.99))
+        override fun getItem(position: Int): Any {
+            return productos[position]
+        }
 
-        menu.add(Product("Sincronizadas", R.drawable.sincronizadas, "Tortilla de harina rellena con queso y jamón. Se sirve con lechuga, crema y guacamole.", 6.49))
+        override fun getItemId(position: Int): Long {
+            return position.toLong()
+        }
 
-        menu.add(Product("Sopes", R.drawable.sopes, "Tortilla gruesa cubierta de frijoles, tu carne favorita, lechuga, queso fresco y crema.", 5.99))
-
-        menu.add(Product("Tostadas", R.drawable.tostadas, "Tortilla frita con frijoles, tu carne favorita, lechuga, queso fresco, crema y jitomate.", 5.49))
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+            val prod = productos[position]
+            val inflador = LayoutInflater.from(contexto!!)
+            val vista = inflador.inflate(R.layout.producto_view, parent, false)
+            val imagen = vista.findViewById<ImageView>(R.id.producto_img)
+            val nombre = vista.findViewById<TextView>(R.id.producto_nombre)
+            val desc = vista.findViewById<TextView>(R.id.producto_desc)
+            val precio = vista.findViewById<TextView>(R.id.producto_precio)
+            imagen.setImageResource(prod.image)
+            nombre.text = prod.name
+            desc.text = prod.description
+            precio.text = "$${prod.price}"
+            return vista
+        }
     }
 }

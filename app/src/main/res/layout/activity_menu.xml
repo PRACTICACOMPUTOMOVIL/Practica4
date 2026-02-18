@@ -43,68 +43,68 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <Button
-            android:id="@+id/button_cold_drinks"
+            android:id="@+id/button_antojitos"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/cold_drinks"
+            android:text="@string/antojitos"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
 
         <Button
-            android:id="@+id/button_hot_drinks"
+            android:id="@+id/button_especialidades"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/hot_drinks"
+            android:text="@string/especialidades"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
 
         <Button
-            android:id="@+id/our_menu"
+            android:id="@+id/button_combinations"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/our_menu"
+            android:text="@string/combinations"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
 
         <Button
-            android:id="@+id/combos"
+            android:id="@+id/button_Tortas"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/combos"
+            android:text="@string/Torta"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
 
         <Button
-            android:id="@+id/sweets"
+            android:id="@+id/button_Sopas"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/sweets"
+            android:text="@string/Soup"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
 
         <Button
-            android:id="@+id/salties"
+            android:id="@+id/button_drinks"
             android:layout_columnWeight="1"
             android:layout_marginRight="@dimen/menu_buttons_margin"
             android:background="@drawable/first_gradient"
             android:paddingHorizontal="@dimen/menu_buttons_paddings"
             android:paddingVertical="@dimen/menu_buttons_paddings"
-            android:text="@string/salties"
+            android:text="@string/Bebidas"
             android:textColor="@color/white"
             android:textSize="@dimen/menu_buttons_text" />
     </GridLayout>
